@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block titulo %}Registro{% endblock %}
+
+{% block cabecera %}Regístrese en el sitio{% endblock %}
+
+{% block contenido %}
+
+    <form method="post" action="">
+        {% csrf_token %}
+        {% for campo in formulario %}
+         <p>{{ campo.label_tag }}</p>
+            {% for error in campo.errors %}
+                <p style="color:red;">{{ error }}</p>
+            {% endfor %}
+         <p>{{ campo }}</p>
+        {% endfor %}
+        <input class="boton" type="submit" value="Registrar">
+    </form>
+
+{% endblock %}

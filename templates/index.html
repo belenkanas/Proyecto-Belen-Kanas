@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block js %}<script src="{% static 'js/inicio.js' %}"></script>{% endblock %}
+{% block titulo %}Inicio{% endblock %}
+
+{% block cabecera %}Tienda BIOS-Kanas{% endblock %}
+
+{% block contenido %}
+<p>Tu lugar para el manga, animé y juegos de mesa</p>
+<img src="{% static 'img/tienda.png' %}" alt="Foto de tienda">
+
+<div class="funciones">
+    <button onclick="openWin()" class="boton">Google</button>
+    <button onclick="closeWin()" class="boton">Cerrar Google</button>
+    <button onclick="diahora()" class="boton">Hora y fecha</button>
+</div>
+<p id="fecha"></p>
+
+<div id="contador">
+    <p class="visitas-texto">Visitas</p>
+    <p class="visitas-contador" id="visitas">0</p>
+    <button class="visitas-boton" onclick="resetearVisitas()">Resetear</button>
+</div>
+{% endblock %}
+

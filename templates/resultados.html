@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block titulo %}Resultados{% endblock %}
+
+{% block cabecera %}Resultados de la búsqueda{% endblock %}
+
+{% block contenido %}
+
+        {% if productos %}
+            <div class="res-grid">
+                {% for producto in productos %}
+                    <article class="producto">
+                        <div class="producto-imagen">
+                            {% if producto.fotos %}
+                                <img src="{{ producto.fotos.url }}" alt="{{ producto.titulo }}">
+                            {% endif %}
+                        </div>
+                        <h3 class="producto-titulo">{{ producto.titulo }}</h3>
+                        <ul class="producto-meta">
+                            <li><span>Distribuidor:</span> {{ producto.distribuidor }}</li>
+                            <li><span>Tipo:</span> {{ producto.tipo }}</li>
+                            <li><span>Autor:</span> {{ producto.autor|default:"No especificado" }}</li>
+                        </ul>
+                        <p class="producto-precio">$U {{ producto.precio }}</p>
+                        <p class="producto-cantidad">Disponibles: {{ producto.cantidad }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">No se encontraron productos para tu búsqueda.</p>
+        {% endif %}
+
+{% endblock %}

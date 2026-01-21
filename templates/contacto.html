@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block titulo %}Contacto{% endblock %}
+
+{% block cabecera %}Envíe su mensaje{% endblock %}
+
+{% block contenido %}
+
+<form method="post">
+    {% csrf_token %}
+    {% for campo in formulario %}
+        <p>{{ campo.label_tag }}</p>
+        <p>{{ campo }}</p>
+    {% endfor %}
+    <input type="submit" value="Enviar">
+</form>
+
+{% endblock %}

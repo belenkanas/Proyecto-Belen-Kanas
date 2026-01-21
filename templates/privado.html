@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block titulo %}Privado{% endblock %}
+
+{% block cabecera %}Bienvenido a la tienda{% endblock %}
+
+{% block contenido %}
+    <p>Bienvenido, {{usuario.username}}</p>
+{% endblock %}

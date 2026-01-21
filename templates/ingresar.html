@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block titulo %}Ingresar{% endblock %}
+
+{% block cabecera %}Ingrese al sitio{% endblock %}
+
+{% block contenido %}
+
+    <form method="post" action="">
+        {% csrf_token %}
+        {% for campo in formulario %}
+         <p>{{campo.label_tag}}</p>
+         <p>{{campo}}</p>
+        {% endfor %}
+        <input class="boton" type="submit" value="Ingresar">
+    </form>
+
+{% endblock %}
